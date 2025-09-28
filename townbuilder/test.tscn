@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://d0vwg1r44pvan"]
+
+[ext_resource type="PackedScene" uid="uid://jhkecc7augc8" path="res://plane.tscn" id="1_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://d4nhyqnav55vh" path="res://camera.tscn" id="2_6uqi0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8uh7m"]
+sky_top_color = Color(0.526353, 0.721518, 0.872871, 1)
+
+[sub_resource type="Sky" id="Sky_6uqi0"]
+sky_material = SubResource("ProceduralSkyMaterial_8uh7m")
+
+[sub_resource type="Environment" id="Environment_ppyta"]
+background_mode = 2
+sky = SubResource("Sky_6uqi0")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Node3D" parent="." instance=ExtResource("1_8uh7m")]
+
+[node name="camera" parent="." instance=ExtResource("2_6uqi0")]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 15, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ppyta")

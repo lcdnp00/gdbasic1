@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://jhkecc7augc8"]
+
+[ext_resource type="Texture2D" uid="uid://bn35lr4av6k1o" path="res://touchgrass.jpg" id="1_s46f0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpar4"]
+albedo_texture = ExtResource("1_s46f0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nqs3l"]
+material = SubResource("StandardMaterial3D_dpar4")
+size = Vector2(50.225, 50.18)
+orientation = 1
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6xwvw"]
+data = PackedVector3Array(25.1125, 0, 25.09, -25.1125, 0, 25.09, 25.1125, 0, -25.09, -25.1125, 0, 25.09, -25.1125, 0, -25.09, 25.1125, 0, -25.09)
+
+[node name="Node3D" type="MeshInstance3D"]
+mesh = SubResource("QuadMesh_nqs3l")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_6xwvw")
